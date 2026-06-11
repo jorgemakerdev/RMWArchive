@@ -1,0 +1,39 @@
+[package]
+name = "rmw-archive"
+version = "0.1.0"
+description = "Local archiver and offline viewer for forums.rpgmakerweb.com"
+authors = ["Jorge Augusto"]
+edition = "2021"
+
+[lib]
+name = "rmw_archive_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "brotli", "deflate"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+scraper = "0.20"
+ego-tree = "0.6"
+regex = "1"
+url = "2"
+sha1_smol = "1"
+# Emote export bundles the catalogued images + a manifest into a zip. Images are
+# already compressed (PNG/GIF), so the Stored method is enough — no compression
+# backend (and its native deps) required.
+zip = { version = "2", default-features = false }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

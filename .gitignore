@@ -1,0 +1,9 @@
+node_modules/
+dist/
+src-tauri/target/
+*.local
+*.log
+.DS_Store
+# Assembled distribution packages (binaries); the docs in release/ are tracked.
+release/rmw-archive-v*/
+release/*.zip
