@@ -1,0 +1,368 @@
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  overflow: auto;
+  background:
+    radial-gradient(circle at 18% 12%, #ffffff 0, transparent 42%),
+    linear-gradient(135deg, var(--blue-pale) 0%, var(--bg) 55%, #e7eef5 100%);
+  background-color: var(--bg);
+  animation: welcomeIn 0.25s ease-out;
+}
+.welcome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--shadow) 1px, transparent 1px),
+    linear-gradient(90deg, var(--shadow) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+.welcome.is-out {
+  animation: welcomeOut 0.26s ease-in forwards;
+}
+@keyframes welcomeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes welcomeOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.02); }
+}
+
+.welcome-inner {
+  position: relative;
+  width: 100%;
+  max-width: 940px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.welcome-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 96px;
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+.welcome.show-presets .welcome-stage {
+  transform: translateY(-16px);
+}
+.welcome-pigwrap {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+}
+.welcome-pig {
+  filter: drop-shadow(3px 3px 0 var(--shadow));
+}
+.welcome-pig .pig-nerd {
+  animation: pigBob 2.8s ease-in-out infinite;
+}
+@keyframes pigBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.welcome-bubble {
+  position: absolute;
+  left: calc(50% + 6px);
+  bottom: calc(100% + 6px);
+  width: min(440px, 64vw);
+  background: #fff;
+  border: 2.5px solid var(--border);
+  border-radius: 12px;
+  filter: drop-shadow(4px 4px 0 var(--border));
+  padding: 16px 18px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  min-height: 56px;
+  animation: bubblePop 0.2s ease-out;
+}
+@keyframes bubblePop {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* Tail: a triangle anchored to the lower-left, pointing down-left toward the
+   pig. ::before draws the ink outline, ::after the (smaller, offset) paper
+   fill — the ink peeks out along the left and bottom edges. */
+.welcome-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 24px;
+  width: 0;
+  height: 0;
+  border-top: 15px solid var(--border);
+  border-right: 15px solid transparent;
+}
+.welcome-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 27px;
+  width: 0;
+  height: 0;
+  border-top: 11px solid #fff;
+  border-right: 11px solid transparent;
+}
+.welcome-bubble-text {
+  white-space: pre-wrap;
+}
+.welcome-cursor {
+  display: inline-block;
+  width: 9px;
+  height: 18px;
+  margin-left: 2px;
+  vertical-align: -3px;
+  background: var(--blue);
+  animation: caretBlink 0.9s steps(1) infinite;
+}
+.welcome-cursor[hidden] {
+  display: none;
+}
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.welcome-bubble--plug {
+  text-align: left;
+}
+.welcome-plug-extra {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(6px);
+  transition:
+    max-height 0.4s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+.welcome-plug-extra.is-in {
+  max-height: 200px;
+  opacity: 1;
+  transform: translateY(0);
+}
+.welcome-plug-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  margin-bottom: 14px;
+}
+.welcome-plug-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--panel-dim);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 2px 2px 0 var(--border);
+  padding: 6px 11px;
+  cursor: pointer;
+  user-select: none;
+}
+.welcome-plug-link:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--border);
+  background: var(--blue-pale);
+}
+.welcome-plug-link:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--border);
+}
+.welcome-plug-link .icon svg {
+  width: 16px;
+  height: 16px;
+}
+.welcome-enter {
+  width: 100%;
+}
+
+.welcome-presets {
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.welcome-presets.is-in {
+  opacity: 1;
+}
+.welcome-presets.is-chosen {
+  pointer-events: none;
+}
+.welcome-presets-head {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+.welcome-presets-head span {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-faint);
+}
+
+.welcome-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 760px) {
+  .welcome-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cards slide up + fade in one after another. `backwards` holds the start
+   state during each delay; after it finishes the card rests at its normal
+   style so hover transforms stay snappy. */
+.welcome-presets.is-in .welcome-card {
+  animation: cardIn 0.5s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+}
+.welcome-presets.is-in .welcome-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.welcome-presets.is-in .welcome-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.welcome-presets.is-in .welcome-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.welcome-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  font: inherit;
+  background: var(--panel);
+  border: 2.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 4px 4px 0 var(--border);
+  padding: 18px 16px 16px;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.12s ease;
+}
+.welcome-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--border);
+  background: #fff;
+}
+.welcome-card:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--border);
+}
+.welcome-card.is-picked {
+  background: var(--blue);
+  color: #fff;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--border);
+}
+.welcome-card.is-picked .welcome-card-icon,
+.welcome-card.is-picked .welcome-card-tag,
+.welcome-card.is-picked .welcome-card-blurb {
+  color: #fff;
+  border-color: #fff;
+}
+
+.welcome-card-badge {
+  position: absolute;
+  top: -12px;
+  right: 12px;
+  background: var(--accent);
+  color: #4d3d00;
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--border);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+}
+.welcome-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--blue-pale);
+  color: var(--blue-deep);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+.welcome-card-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.welcome-card-name {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.welcome-card-tag {
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+.welcome-card-blurb {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.welcome-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--ink-faint);
+  opacity: 0.7;
+  user-select: none;
+}
+.welcome-skip .icon svg {
+  width: 13px;
+  height: 13px;
+}
+.welcome-skip.is-ready {
+  animation: skipPulse 1.3s ease-in-out infinite;
+}
+@keyframes skipPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.95; }
+}
