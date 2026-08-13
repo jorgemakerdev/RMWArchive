@@ -64,7 +64,7 @@ export const appState: {
 } = { engine: null, stats: null, view: "home" };
 
 let contentEl: HTMLElement;
-let appVersion = "0.1.0";
+let appVersion = "0.2.0";
 
 export function navigate(view: ViewId, params?: Record<string, unknown>) {
   views[appState.view]?.onLeave?.(contentEl);
